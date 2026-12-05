@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 /dts-v1/;
 
-/* Firmware reserves the first 2 MiB of DRAM. */
 /memreserve/ 0x80000000 0x200000;
 
 #include "an7581-znxt-zn50xg-d-common.dtsi"
+#include "an7581-npu-mt7916-wlan.dtsi"
 
 / {
 	model = "ZNXT ZN515XG-D";
 	compatible = "znxt,zn515xg-d", "airoha,an7581", "airoha,en7581";
+
 
 	keys {
 		key-wifi {
@@ -39,6 +40,7 @@
 		};
 	};
 };
+
 
 &znxt_proline_layout {
 	/* Radio fields place the X-PON serial at factory offset 0x141063. */
@@ -136,4 +138,8 @@
 			};
 		};
 	};
+};
+
+&npu {
+	status = "okay";
 };
